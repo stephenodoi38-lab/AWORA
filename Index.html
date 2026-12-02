@@ -1,0 +1,169 @@
+!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>AWORA — World Search</title>
+
+  <style>
+    :root {
+      --gold: #f5b942;
+      --blue: #57c9ff;
+      --ink: #171b2c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(
+        circle at 50% 35%,
+        #fff 0 18%,
+        #f5f7ff 55%,
+        #dfeaff 100%
+      );
+    }
+
+    main {
+      width: min(700px, calc(100% - 32px));
+      text-align: center;
+    }
+
+    .logo {
+      margin: 0 0 28px;
+      color: var(--gold);
+      font-size: clamp(56px, 12vw, 92px);
+      line-height: 0.9;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      text-shadow: 0 6px 28px rgba(245, 185, 66, 0.35);
+      animation: arrive 1.1s ease both, glow 10s linear infinite;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid #dce1f1;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 16px 50px rgba(67, 78, 120, 0.15);
+      animation: bar 1s 0.25s ease both;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      padding: 14px 16px;
+      background: transparent;
+      font-size: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold), var(--blue));
+      background-size: 200% 200%;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      animation: colors 10s linear infinite;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.92);
+        filter: blur(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        color: #f5b942;
+        text-shadow: 0 6px 28px rgba(245, 185, 66, 0.35);
+      }
+      50% {
+        color: #57c9ff;
+        text-shadow: 0 6px 32px rgba(87, 201, 255, 0.45);
+      }
+    }
+
+    @keyframes bar {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes colors {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 class="logo">AWORA</h1>
+
+    <form id="search" role="search">
+      <input
+        id="query"
+        type="search"
+        aria-label="Search"
+        placeholder="Search the web, images, videos, movies…"
+        autofocus
+      >
+      <button type="submit">Search</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("search").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const query = document.getElementById("query").value.trim();
+
+      if (query) {
+        window.location.href =
+          "https://www.google.com/search?q=" + encodeURIComponent(query);
+      }
+    });
+  </script>
+</body>
+</html>
